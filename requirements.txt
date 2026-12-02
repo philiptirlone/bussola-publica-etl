@@ -1,0 +1,18 @@
+# Extração de dados (API da Câmara)
+requests
+
+# Manipulação e limpeza de dados
+pandas
+numpy
+
+# Conexão com o banco de dados PostgreSQL (Supabase)
+sqlalchemy
+psycopg[binary]
+# psycopg2-binary  # Substituído pelo psycopg[binary] (mais moderno)
+
+# Inteligência Artificial (Google Gemini)
+google-genai
+# openai           # Não usaremos (optamos pelo Gemini)
+
+# Gerenciamento de variáveis de ambiente (.env)
+python-dotenv
