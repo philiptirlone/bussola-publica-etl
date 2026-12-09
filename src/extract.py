@@ -99,7 +99,7 @@ def salvar_json_bruto(dados: list, nome_arquivo: str) -> None:
 # 5. FUNÇÃO PRINCIPAL (O maestro que coordena tudo na ordem certa)
 # ==============================================================================
 def main():
-    # Calcula a data de hoje e a data de 7 dias atrás
+    # Calcula a data de hoje e a data de 30 dias atrás
     hoje = datetime.now().date()
     trinta_dias_atras = hoje - timedelta(days=30)
 

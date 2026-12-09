@@ -1,0 +1,97 @@
+{
+  "name": "Pipeline Bussola Publica - ETL e IA",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2fb406a2-9d8b-477a-95ee-1279d1f812c8",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, sigla_tipo, numero, ano, tema_ia, resumo_executivo, data_apresentacao\nFROM fato_proposicoes\nWHERE tema_ia IS NOT NULL\nORDER BY data_apresentacao DESC\nLIMIT 10;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        224,
+        0
+      ],
+      "id": "88d84270-9c19-44a3-9d1e-1e5d93af5808",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "TdJgrIiaKgtsthHU",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const itens = $input.all().map(item => item.json);\n\nconst linhas = itens.map((p, idx) => {\n  return `${idx + 1}. [${p.tema_ia}] ${p.sigla_tipo} ${p.numero}/${p.ano}\\nResumo: ${p.resumo_executivo}`;\n});\n\nconst boletim = `📊 BOLETIM DIÁRIO - BÚSSOLA PÚBLICA (${itens.length} proposições recentes)\\n\\n` + linhas.join('\\n\\n');\n\nreturn [{\n  json: {\n    total_proposicoes: itens.length,\n    data_geracao: new Date().toISOString(),\n    boletim_executivo: boletim\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "831933e2-bfc8-41c2-8d64-a07c55ec0f36",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "f9d185ca-59eb-4918-9f10-2b11212bfcf5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f9fe32cc6be1c9be371f6145f45589f792635b0cfca7be392670678542b33921"
+  },
+  "nodeGroups": [],
+  "id": "FExANGafi5wtuHd0",
+  "tags": []
+}
